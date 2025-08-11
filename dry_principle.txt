@@ -1,0 +1,44 @@
+DRY (Don't repeat yourself):
+---------------------------
+
+* Avoid duplication of logic and coode.
+* max 200 line of codes (normally adapted).
+* code isolated so that it can be used again.
+
+Example:
+
+# Without DRY Principle
+
+    # Not following DRY (duplicated logic)
+
+    item1_price = 100
+    tax_rate = 0.15
+
+    total1 = item1_price + (item1_price * tax_rate)
+    print(f"Total price for item 1: ${total1}")
+
+    item2_price = 200
+    total2 = item2_price + (item2_price * tax_rate)
+    print(f"Total price for item 2: ${total2}")
+
+
+With DRY Principle
+
+    # Following DRY principle
+
+    def calculate_total_with_tax(price, tax_rate):
+        return price + (price * tax_rate)
+
+    item1_price = 100
+    item2_price = 200
+    tax_rate = 0.15
+
+    total1 = calculate_total_with_tax(item1_price, tax_rate)
+    print(f"Total price for item 1: ${total1}")
+
+    total2 = calculate_total_with_tax(item2_price, tax_rate)
+    print(f"Total price for item 2: ${total2}")
+
+
+
+
